@@ -24,6 +24,27 @@ MONTHS = {
     "NOVIEMBRE": 11, "DICIEMBRE": 12,
 }
 
+INTERNATIONAL = "Internacional"
+# When the ministry leaves the country blank, the title sometimes names it.
+TITLE_COUNTRY_HINTS = (("malta", "Malta"), ("erasmus", "Unión Europea"))
+# Multi-sponsor or non-country entries that would otherwise each become their own group.
+INTERNATIONAL_BODIES = ("organización de los estados americanos",)
+
+
+def normalize_country(raw, title):
+    """One clean destination per scholarship, so the app's country picker stays tidy.
+
+    'Francia/Unión Europea' -> 'Francia'; blank -> inferred from the title, else 'Internacional'.
+    """
+    country = (raw or "").split("/")[0].strip()
+    if country.lower() in INTERNATIONAL_BODIES:
+        return INTERNATIONAL
+    if country:
+        return country
+    lowered = (title or "").lower()
+    return next((name for hint, name in TITLE_COUNTRY_HINTS if hint in lowered), INTERNATIONAL)
+
+
 ITEM_RE = re.compile(r"<li>(.*?)</li>", re.S)
 HREF_RE = re.compile(r'href="([^"]+)"')
 SPAN_RE = re.compile(r'<span class="(meta\w+)">(.*?)</span>', re.S)
@@ -63,10 +84,12 @@ def parse_page(markup):
         for key, value in SPAN_RE.findall(block):
             spans.setdefault(key, []).append(_clean(value))
         normal = spans.get("metaNormal", [])
+        if any(i["id"] == "rree-cr:" + beca_id.group(1) for i in items):
+            continue  # the ministry lists some calls twice
         items.append({
             "id": "rree-cr:" + beca_id.group(1),
             "source": "Ministerio de Relaciones Exteriores de Costa Rica",
-            "country": (spans.get("metaQuote") or [""])[0],
+            "country": normalize_country((spans.get("metaQuote") or [""])[0], (spans.get("metaTitle") or [""])[0]),
             "category": (spans.get("metaCategory") or [""])[0],
             "title": (spans.get("metaTitle") or [""])[0],
             "call_number": next((n.split(":", 1)[1].strip() for n in normal

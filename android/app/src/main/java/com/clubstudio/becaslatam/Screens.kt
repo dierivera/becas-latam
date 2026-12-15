@@ -49,7 +49,7 @@ private data class CountryGroup(val key: String, val name: String, val count: In
 private fun groupByCountry(becas: List<Beca>): List<CountryGroup> =
     becas.groupBy { it.countryKey }
         .map { (key, items) ->
-            CountryGroup(key, items.map { it.country }.firstOrNull { it.isNotBlank() } ?: "Otros", items.size)
+            CountryGroup(key, items.map { it.country }.firstOrNull { it.isNotBlank() } ?: "Internacional", items.size)
         }
         .sortedWith(compareByDescending<CountryGroup> { it.count }.thenBy { it.name })
 

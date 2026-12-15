@@ -11,3 +11,4 @@ android/.gradle/
 android/local.properties
 android/app/google-services.json
 android/app/build/
+store/*.aab

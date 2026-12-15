@@ -3,6 +3,7 @@ package com.clubstudio.becaslatam
 import com.google.firebase.firestore.DocumentSnapshot
 import com.google.firebase.firestore.FirebaseFirestore
 import kotlinx.coroutines.tasks.await
+import org.json.JSONObject
 import java.time.LocalDate
 import java.time.format.DateTimeParseException
 
@@ -44,8 +45,36 @@ private fun DocumentSnapshot.toBeca(): Beca? {
     )
 }
 
-class BecasRepository(private val db: FirebaseFirestore = FirebaseFirestore.getInstance()) {
+/**
+ * Parses the scraper's `data/becas.json`. Only used by debug builds that bundle that file
+ * (see `seedJson` below); release builds always read Firestore.
+ */
+fun parseSeed(json: String): List<Beca> {
+    val items = JSONObject(json).getJSONArray("becas")
+    return (0 until items.length()).map { i ->
+        val o = items.getJSONObject(i)
+        val country = o.optString("country")
+        Beca(
+            id = o.getString("id"),
+            source = o.optString("source"),
+            country = country,
+            countryKey = o.optString("country_key").ifEmpty { country.lowercase().replace(' ', '-') },
+            category = o.optString("category"),
+            title = o.getString("title"),
+            callNumber = o.optString("call_number"),
+            criterion = o.optString("criterion"),
+            deadline = parseDate(o.optString("deadline").ifEmpty { null }),
+            url = o.getString("url"),
+        )
+    }
+}
+
+class BecasRepository(
+    private val db: FirebaseFirestore = FirebaseFirestore.getInstance(),
+    private val seedJson: String? = null,
+) {
     /** Everything in the public `becas` collection (the scraper keeps it small). */
     suspend fun loadAll(): List<Beca> =
-        db.collection("becas").get().await().documents.mapNotNull { it.toBeca() }
+        seedJson?.let(::parseSeed)
+            ?: db.collection("becas").get().await().documents.mapNotNull { it.toBeca() }
 }

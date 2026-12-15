@@ -8,9 +8,9 @@ private val ISO_BY_COUNTRY = mapOf(
     "costa rica" to "CR", "cuba" to "CU", "ecuador" to "EC", "el salvador" to "SV",
     "emiratos arabes unidos" to "AE", "espana" to "ES", "estados unidos de america" to "US",
     "francia" to "FR", "guatemala" to "GT", "honduras" to "HN", "india" to "IN", "israel" to "IL",
-    "italia" to "IT", "japon" to "JP", "mexico" to "MX", "nicaragua" to "NI", "panama" to "PA",
+    "italia" to "IT", "japon" to "JP", "malta" to "MT", "mexico" to "MX", "nicaragua" to "NI", "panama" to "PA",
     "paraguay" to "PY", "peru" to "PE", "reino unido" to "GB", "republica dominicana" to "DO",
-    "singapur" to "SG", "tailandia" to "TH", "uruguay" to "UY", "venezuela" to "VE",
+    "singapur" to "SG", "tailandia" to "TH", "union europea" to "EU", "uruguay" to "UY", "venezuela" to "VE",
 )
 
 private fun plain(text: String): String =

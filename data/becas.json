@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-15T03:26:17+00:00",
- "count": 52,
+ "generated_at": "2026-12-15T04:21:01+00:00",
+ "count": 50,
  "becas": [
   {
    "id": "rree-cr:6708",
@@ -126,7 +126,7 @@
   {
    "id": "rree-cr:6503",
    "source": "Ministerio de Relaciones Exteriores de Costa Rica",
-   "country": "España/Otro",
+   "country": "España",
    "category": "Maestría: Varias Areas",
    "title": "Becas parciales para maestrías en línea oficiales de la Universidad Camilo José Celá.",
    "call_number": "032-2026",
@@ -192,7 +192,7 @@
   {
    "id": "rree-cr:6728",
    "source": "Ministerio de Relaciones Exteriores de Costa Rica",
-   "country": "Organización de los Estados Americanos",
+   "country": "Internacional",
    "category": "Estudios Universitarios: Varias Areas",
    "title": "Oportunidades de becas (AUWCL, UDD)",
    "call_number": "278-2026",
@@ -267,17 +267,6 @@
    "url": "https://www.rree.go.cr/?sec=servicios&cat=becas&cont=579&beca=6685"
   },
   {
-   "id": "rree-cr:6685",
-   "source": "Ministerio de Relaciones Exteriores de Costa Rica",
-   "country": "Alemania",
-   "category": "Postgrado Universitario: Varias Areas",
-   "title": "Programa de posgrados para profesionales Relacionados con el Desarrollo (EPOS)",
-   "call_number": "233-2026",
-   "criterion": "Beca Total",
-   "deadline": "2026-12-31",
-   "url": "https://www.rree.go.cr/?sec=servicios&cat=becas&cont=579&beca=6685"
-  },
-  {
    "id": "rree-cr:6658",
    "source": "Ministerio de Relaciones Exteriores de Costa Rica",
    "country": "Estados Unidos de América",
@@ -335,7 +324,7 @@
   {
    "id": "rree-cr:6779",
    "source": "Ministerio de Relaciones Exteriores de Costa Rica",
-   "country": "Japón/Agencia de Cooperación Internacional de Japón",
+   "country": "Japón",
    "category": "Postgrado Universitario: Varias Areas",
    "title": "Human Resources Development in the Mining Sector (KIZUNA Program)",
    "call_number": "347-2026",
@@ -346,7 +335,7 @@
   {
    "id": "rree-cr:6744",
    "source": "Ministerio de Relaciones Exteriores de Costa Rica",
-   "country": "",
+   "country": "Internacional",
    "category": "Estudios Universitarios: Varias Areas",
    "title": "Becas ADEN en programas de MBA y Maestrías Especializadas",
    "call_number": "300-2026",
@@ -467,7 +456,7 @@
   {
    "id": "rree-cr:6775",
    "source": "Ministerio de Relaciones Exteriores de Costa Rica",
-   "country": "Francia/Unión Europea",
+   "country": "Francia",
    "category": "Maestría: Ingeniería y Arquitectura",
    "title": "Maestría RESCO (Renewable Energy and Sustainable Construction)",
    "call_number": "343-2026",
@@ -489,7 +478,7 @@
   {
    "id": "rree-cr:6780",
    "source": "Ministerio de Relaciones Exteriores de Costa Rica",
-   "country": "",
+   "country": "Malta",
    "category": "Maestría: Derecho",
    "title": "Becas para programas de maestría en Derecho Marítimo Internacional y Legislación Marítima Internacional - Malta 2027-2028",
    "call_number": "341-2026",
@@ -555,18 +544,7 @@
   {
    "id": "rree-cr:6773",
    "source": "Ministerio de Relaciones Exteriores de Costa Rica",
-   "country": "",
-   "category": "Maestría: Varias Areas",
-   "title": "Erasmus+ Programme 2027",
-   "call_number": "339-2026",
-   "criterion": "Beca Parcial",
-   "deadline": null,
-   "url": "https://www.rree.go.cr/?sec=servicios&cat=becas&cont=579&beca=6773"
-  },
-  {
-   "id": "rree-cr:6773",
-   "source": "Ministerio de Relaciones Exteriores de Costa Rica",
-   "country": "",
+   "country": "Unión Europea",
    "category": "Maestría: Varias Areas",
    "title": "Erasmus+ Programme 2027",
    "call_number": "339-2026",

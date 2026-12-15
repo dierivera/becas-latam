@@ -1,3 +1,5 @@
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
@@ -24,8 +26,23 @@ android {
         applicationId = "com.clubstudio.becaslatam"
         minSdk = 26
         targetSdk = 37
-        versionCode = 1
-        versionName = "1.0.0"
+        versionCode = 3
+        versionName = "1.0.2"
+    }
+
+    // Upload-key details live outside the repo; pass -Pbecas.keystore.properties=<file> to sign a release.
+    val keystoreProps = (findProperty("becas.keystore.properties") as String?)
+        ?.let(::file)?.takeIf { it.exists() }
+        ?.let { f -> Properties().apply { f.inputStream().use(::load) } }
+    signingConfigs {
+        if (keystoreProps != null) {
+            create("release") {
+                storeFile = file(keystoreProps.getProperty("storeFile"))
+                storePassword = keystoreProps.getProperty("storePassword")
+                keyAlias = keystoreProps.getProperty("keyAlias")
+                keyPassword = keystoreProps.getProperty("keyPassword")
+            }
+        }
     }
 
     buildTypes {
@@ -38,6 +55,7 @@ android {
             manifestPlaceholders["admobAppId"] = admobAppId.ifBlank { testAdmobAppId }
             buildConfigField("String", "ADMOB_BANNER_ID", "\"$admobBannerId\"")
             buildConfigField("boolean", "ADS_CONFIGURED", "${admobAppId.isNotBlank() && admobBannerId.isNotBlank()}")
+            signingConfigs.findByName("release")?.let { signingConfig = it }
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
@@ -47,6 +65,7 @@ android {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
+    sourceSets.getByName("debug").assets.directories.add("../../data")
     buildFeatures {
         compose = true
         buildConfig = true

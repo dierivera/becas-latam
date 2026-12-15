@@ -2,6 +2,7 @@ package com.clubstudio.becaslatam
 
 import android.os.Bundle
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.viewinterop.AndroidView
@@ -15,7 +16,7 @@ import com.google.ads.mediation.admob.AdMobAdapter
 fun AdBanner(modifier: Modifier = Modifier) {
     if (!BuildConfig.ADS_CONFIGURED) return
     AndroidView(
-        modifier = modifier.fillMaxWidth(),
+        modifier = modifier.navigationBarsPadding().fillMaxWidth(),
         factory = { context ->
             AdView(context).apply {
                 setAdSize(AdSize.BANNER)
