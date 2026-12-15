@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-15T04:21:01+00:00",
- "count": 50,
+ "generated_at": "2026-12-15T04:40:18+00:00",
+ "count": 56,
  "becas": [
   {
    "id": "rree-cr:6708",
@@ -542,6 +542,61 @@
    "url": "https://www.rree.go.cr/?sec=servicios&cat=becas&cont=579&beca=6582"
   },
   {
+   "id": "programa:amexcid",
+   "source": "AMEXCID (Gobierno de México)",
+   "country": "México",
+   "category": "Programa oficial: Cooperación internacional",
+   "title": "AMEXCID: Becas del Gobierno de México para extranjeros",
+   "call_number": "",
+   "criterion": "Consulta la convocatoria vigente",
+   "deadline": null,
+   "url": "https://www.gob.mx/amexcid"
+  },
+  {
+   "id": "programa:mext",
+   "source": "MEXT (Gobierno de Japón)",
+   "country": "Japón",
+   "category": "Programa oficial: Becas MEXT",
+   "title": "Beca del Gobierno de Japón (MEXT) para estudiantes internacionales",
+   "call_number": "",
+   "criterion": "Consulta la convocatoria vigente",
+   "deadline": null,
+   "url": "https://www.mext.go.jp/en/policy/education/highered/title02/detail02/sdetail02/1373897.htm"
+  },
+  {
+   "id": "programa:chevening",
+   "source": "Chevening (Gobierno del Reino Unido)",
+   "country": "Reino Unido",
+   "category": "Programa oficial: Maestría",
+   "title": "Becas Chevening para estudiar una maestría en el Reino Unido",
+   "call_number": "",
+   "criterion": "Consulta la convocatoria vigente",
+   "deadline": null,
+   "url": "https://www.chevening.org/scholarships/"
+  },
+  {
+   "id": "programa:fundacion-carolina",
+   "source": "Fundación Carolina",
+   "country": "España",
+   "category": "Programa oficial: Postgrado y Doctorado",
+   "title": "Becas Fundación Carolina 2026-2027 para latinoamericanos (postgrado, doctorado y estancias)",
+   "call_number": "",
+   "criterion": "Consulta la convocatoria vigente",
+   "deadline": null,
+   "url": "https://www.fundacioncarolina.es/convocatoria-de-becas-2026-2027/"
+  },
+  {
+   "id": "programa:studyinjapan",
+   "source": "Study in Japan (Gobierno de Japón)",
+   "country": "Japón",
+   "category": "Programa oficial: Varios niveles",
+   "title": "Becas para estudiar en Japón (guía oficial de Study in Japan)",
+   "call_number": "",
+   "criterion": "Consulta la convocatoria vigente",
+   "deadline": null,
+   "url": "https://www.studyinjapan.go.jp/en/planning/scholarships/"
+  },
+  {
    "id": "rree-cr:6773",
    "source": "Ministerio de Relaciones Exteriores de Costa Rica",
    "country": "Unión Europea",
@@ -551,6 +606,17 @@
    "criterion": "Beca Parcial",
    "deadline": null,
    "url": "https://www.rree.go.cr/?sec=servicios&cat=becas&cont=579&beca=6773"
+  },
+  {
+   "id": "programa:pronabec",
+   "source": "PRONABEC (Gobierno del Perú)",
+   "country": "Perú",
+   "category": "Programa oficial: Becas y crédito educativo",
+   "title": "PRONABEC: becas del Estado peruano (Beca 18, posgrado y más)",
+   "call_number": "",
+   "criterion": "Consulta la convocatoria vigente",
+   "deadline": null,
+   "url": "https://www.gob.pe/pronabec"
   }
  ]
 }

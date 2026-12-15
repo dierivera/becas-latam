@@ -9,12 +9,12 @@ from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
-from sources import rree_cr  # noqa: E402
+from sources import programs, rree_cr  # noqa: E402
 from upload import upload_to_firestore  # noqa: E402
 
 OUTPUT = Path(__file__).resolve().parent.parent / "data" / "becas.json"
 KEEP_DAYS = 14
-SOURCES = {"rree-cr": rree_cr.fetch_all}
+SOURCES = {"rree-cr": rree_cr.fetch_all, "programa": programs.fetch_all}
 
 
 def load_previous():
@@ -38,7 +38,10 @@ def merge(previous, fresh_by_source):
             merged.extend(i for i in previous if i["id"].startswith(prefix + ":"))
         else:
             merged.extend(fresh)
-    return merged
+    unique = {}
+    for item in merged:  # a call listed on two pages must appear once
+        unique.setdefault(item["id"], item)
+    return list(unique.values())
 
 
 def main():
