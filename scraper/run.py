@@ -10,6 +10,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
 from sources import rree_cr  # noqa: E402
+from upload import upload_to_firestore  # noqa: E402
 
 OUTPUT = Path(__file__).resolve().parent.parent / "data" / "becas.json"
 KEEP_DAYS = 14
@@ -61,6 +62,8 @@ def main():
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
     OUTPUT.write_text(json.dumps(payload, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"wrote {len(becas)} entries to {OUTPUT}")
+    if any(v is not None for v in fresh.values()):
+        upload_to_firestore(becas)
     return 0 if any(v is not None for v in fresh.values()) else 1
 
 

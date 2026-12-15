@@ -7,3 +7,7 @@ google-services.json
 *.jks
 keystore.properties
 serviceAccount*.json
+android/.gradle/
+android/local.properties
+android/app/google-services.json
+android/app/build/
