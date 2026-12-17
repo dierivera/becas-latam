@@ -106,10 +106,12 @@ private fun CountryPicker(becas: List<Beca>, onPick: (String) -> Unit) {
                     modifier = Modifier.padding(top = 4.dp, bottom = 8.dp),
                 )
             }
+            item { NotGovernmentNotice() }
             item { CountryRow("🌎", "Todos los países", becas.size) { onPick(ALL_COUNTRIES) } }
             items(groups, key = { it.key }) { group ->
                 CountryRow(flagFor(group.name), group.name, group.count) { onPick(group.key) }
             }
+            item { OfficialSources(Modifier.padding(top = 8.dp)) }
         }
     }
 }
@@ -155,6 +157,7 @@ private fun BecaList(all: List<Beca>, countryKey: String, onBack: () -> Unit) {
             contentPadding = PaddingValues(16.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
+            item { NotGovernmentNotice() }
             if (categories.size > 1) {
                 item {
                     LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -166,13 +169,7 @@ private fun BecaList(all: List<Beca>, countryKey: String, onBack: () -> Unit) {
                 }
             }
             items(shown, key = { it.id }) { beca -> BecaCard(beca) { uriHandler.openUri(beca.url) } }
-            item {
-                Text(
-                    "Información de fuentes oficiales. Verifica siempre los requisitos en el sitio de cada convocatoria.",
-                    style = MaterialTheme.typography.bodySmall,
-                    modifier = Modifier.padding(top = 8.dp),
-                )
-            }
+            item { OfficialSources(Modifier.padding(top = 8.dp)) }
         }
     }
 }

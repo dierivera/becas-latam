@@ -26,8 +26,8 @@ android {
         applicationId = "com.clubstudio.becaslatam"
         minSdk = 26
         targetSdk = 37
-        versionCode = 3
-        versionName = "1.0.2"
+        versionCode = 4
+        versionName = "1.0.3"
     }
 
     // Upload-key details live outside the repo; pass -Pbecas.keystore.properties=<file> to sign a release.
